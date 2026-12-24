@@ -1,25 +1,44 @@
-# Portafolio de Kitope
+# Hola, soy Kitope
 
-Sitio estático hecho con [Astro](https://astro.build) y publicado en GitHub Pages. Requiere Node 22.23.4 o superior.
+Hago cosas que se abren en el navegador: un museo 3D, un visualizador de música, un tracker de partidas y un mapa de los barrios de Chile.
 
-```sh
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # genera dist/
-```
+**[Ver mi portafolio](https://kytope.github.io/Kytope/)**
 
-## Agregar un proyecto
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://museo.dosekai.cl/"><img src="src/assets/proyectos/museo.png" alt="Salón de ganadores del museo, con dibujos enmarcados a ambos lados de una alfombra roja"></a>
+      <h3>Museo DoseCat</h3>
+      <p>Un museo 3D que se recorre en el navegador, con 228 dibujos del concurso Dibuja al DoseCat.</p>
+      <p>Godot, GDScript, WebAssembly y Supabase</p>
+      <p><a href="https://museo.dosekai.cl/">Entrar al museo</a> · <a href="https://github.com/Kytope/Museo_Dosecat">Código</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://kytope.github.io/visualizador_musica/"><img src="src/assets/proyectos/visualizador.png" alt="Cubos naranjos y morados volando por un túnel de líneas de luz"></a>
+      <h3>Visualizador de música</h3>
+      <p>Un túnel de cubos que reacciona al bombo, la caja y los platillos de la canción que pongas.</p>
+      <p>Rust, WebAssembly, macroquad y Web Audio</p>
+      <p><a href="https://kytope.github.io/visualizador_musica/">Abrir el visualizador</a> · <a href="https://github.com/Kytope/visualizador_musica">Código</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kytope.github.io/YugoTracker/"><img src="src/assets/proyectos/tracker.png" alt="Página principal del tracker, con gráficos de actividad y la tabla de jugadores"></a>
+      <h3>YugoTracker</h3>
+      <p>Las estadísticas de ARAM Caos de mi grupo de amigos, un modo de League of Legends que la API de Riot no muestra.</p>
+      <p>TypeScript, Vite, Chart.js, Vitest y GitHub Actions</p>
+      <p><a href="https://kytope.github.io/YugoTracker/">Ver las estadísticas</a> · <a href="https://github.com/Kytope/YugoTracker">Código</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://terracluster-8f02b.web.app/"><img src="src/assets/proyectos/terracluster.png" alt="Mapa de Chile dibujado con bloques de colores, uno por tipo de barrio"></a>
+      <h3>Terracluster</h3>
+      <p>Un mapa que agrupa las 191.578 manzanas censales de Chile en tipos de barrio, a partir de datos abiertos.</p>
+      <p>Python, scikit-learn, FastAPI, Next.js, MapLibre y Firebase</p>
+      <p><a href="https://terracluster-8f02b.web.app/">Abrir Terracluster</a></p>
+    </td>
+  </tr>
+</table>
 
-1. Guarda la captura en `src/assets/proyectos/`.
-2. Copia un archivo de `src/content/proyectos/` y cambia sus datos. El nombre del archivo será su dirección.
-3. Haz `git push`.
+Escríbeme por [Instagram](https://www.instagram.com/kitope__/) o por [X](https://x.com/Kitop_e).
 
-`fondo` y `acento` son los colores del proyecto y `orden` es su posición en el inicio. `repo` es opcional: si el código es privado, no lo pongas. Si falta otro dato, el build falla e indica cuál.
-
-## Publicar
-
-En el repositorio `Kytope/Kytope`, abre **Settings → Pages** y elige **GitHub Actions** en *Source*. Cada push a `main` publica el sitio en https://kytope.github.io/Kytope/.
-
-## Capturas
-
-El video del visualizador se grabó con la versión de escritorio, que usa una señal sintética. No contiene música.
+<sub>Este repositorio también contiene el código del portafolio, hecho con Astro. Las instrucciones están en [DESARROLLO.md](DESARROLLO.md).</sub>
