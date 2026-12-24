@@ -1,0 +1,104 @@
+---
+// Versión para el portafolio del sketch de partículas de 2024 (Bola.js).
+// Las bolas se conectan si están cerca y se apartan del cursor.
+---
+<canvas id="particulas" aria-hidden="true"></canvas>
+
+<style>
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(#000 60%, transparent 78%); }
+</style>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('#particulas')!;
+  const zona = canvas.parentElement!;
+  const ctx = canvas.getContext('2d')!;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const ALCANCE = 130;
+  const mouse = { x: -9999, y: -9999 };
+  let ancho = 0, alto = 0, id = 0, visible = true;
+  let bolas: { x: number; y: number; dx: number; dy: number }[] = [];
+
+  function medir() {
+    const antes = { ancho, alto };
+    const escala = Math.min(devicePixelRatio, 2);
+    ancho = zona.clientWidth;
+    alto = zona.clientHeight;
+    canvas.width = ancho * escala;
+    canvas.height = alto * escala;
+    ctx.setTransform(escala, 0, 0, escala, 0, 0);
+    if (!antes.ancho) {
+      const total = Math.min(100, Math.round((ancho * alto) / 9000));
+      bolas = Array.from({ length: total }, () => ({
+        x: Math.random() * ancho,
+        y: Math.random() * alto,
+        dx: Math.random() * 1.2 - 0.6,
+        dy: Math.random() * 1.2 - 0.6,
+      }));
+    } else {
+      for (const b of bolas) {
+        b.x *= ancho / antes.ancho;
+        b.y *= alto / antes.alto;
+      }
+    }
+    dibujar();
+  }
+
+  function mover() {
+    for (const b of bolas) {
+      b.x += b.dx;
+      b.y += b.dy;
+      const x = b.x - mouse.x, y = b.y - mouse.y;
+      const d = Math.hypot(x, y);
+      if (d > 0 && d < ALCANCE) {
+        const fuerza = ((ALCANCE - d) / ALCANCE) * 4;
+        b.x += (x / d) * fuerza;
+        b.y += (y / d) * fuerza;
+      }
+      if (b.x < 0 || b.x > ancho) { b.dx *= -1; b.x = Math.max(0, Math.min(ancho, b.x)); }
+      if (b.y < 0 || b.y > alto) { b.dy *= -1; b.y = Math.max(0, Math.min(alto, b.y)); }
+    }
+  }
+
+  function dibujar() {
+    ctx.clearRect(0, 0, ancho, alto);
+    ctx.strokeStyle = '#fff';
+    for (let i = 0; i < bolas.length; i++) {
+      for (let j = i + 1; j < bolas.length; j++) {
+        const d = Math.hypot(bolas[i].x - bolas[j].x, bolas[i].y - bolas[j].y);
+        if (d > ALCANCE) continue;
+        ctx.globalAlpha = (1 - d / ALCANCE) * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(bolas[i].x, bolas[i].y);
+        ctx.lineTo(bolas[j].x, bolas[j].y);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#ffd83d';
+    for (const b of bolas) {
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function animar() {
+    mover();
+    dibujar();
+    id = requestAnimationFrame(animar);
+  }
+  function actualizar() {
+    cancelAnimationFrame(id);
+    if (visible && !quieto.matches) id = requestAnimationFrame(animar);
+  }
+
+  zona.addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+  });
+  zona.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  quieto.addEventListener('change', actualizar);
+  new ResizeObserver(medir).observe(zona);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; actualizar(); }).observe(zona);
+</script>

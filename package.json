@@ -1,0 +1,21 @@
+{
+  "name": "portafolio-kitope",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  }
+}

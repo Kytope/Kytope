@@ -1,0 +1,80 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { ruta } from '../../ruta';
+import Externo from '../../components/Externo.astro';
+import Portada from '../../components/Portada.astro';
+
+export async function getStaticPaths() {
+  const lista = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+  return lista.map((proyecto, i) => ({
+    params: { id: proyecto.id },
+    props: { proyecto, siguiente: lista[(i + 1) % lista.length] },
+  }));
+}
+const { proyecto, siguiente } = Astro.props;
+const { data } = proyecto;
+const { Content } = await render(proyecto);
+---
+<Base
+  titulo={`${data.titulo}, por Kitope`}
+  descripcion={data.resumen}
+  imagen={data.portada.src}
+  fondo={data.fondo}
+  acento={data.acento}
+>
+  <nav class="barra" aria-label="Principal">
+    <a href={ruta('/')}>Kitope</a>
+    <a href={ruta('/#proyectos')}>Proyectos</a>
+    <a href={ruta('/#contacto')}>Contacto</a>
+  </nav>
+  <main>
+    <header>
+      <h1>{data.titulo}</h1>
+      <div>
+        <p>{data.resumen}</p>
+        <p class="acciones">
+          <Externo class="boton" href={data.demo}>{data.demo_texto}</Externo>
+          {data.repo && <Externo href={data.repo}>Ver el repositorio</Externo>}
+        </p>
+      </div>
+    </header>
+    <Portada id={proyecto.id} datos={data} sizes="(min-width: 80rem) 80rem, 100vw" prioridad />
+    <article>
+      <Content />
+      <h2>Hecho con</h2>
+      <p>{new Intl.ListFormat('es').format(data.hecho_con)}.</p>
+    </article>
+  </main>
+  <footer>
+    <a href={ruta(`/proyectos/${siguiente.id}/`)} style={`background:${siguiente.data.fondo};color:${siguiente.data.acento}`}>
+      <span>Siguiente proyecto</span>
+      <strong>{siguiente.data.titulo}</strong>
+    </a>
+  </footer>
+</Base>
+
+<style>
+  /* En pantallas anchas todo se alinea con la imagen, que mide 80rem como máximo. */
+  :global(body) { --margen: max(clamp(1.25rem, 4vw, 4rem), (100% - 80rem) / 2); }
+  header { display: grid; gap: 1.5rem 4rem; padding: clamp(2rem, 6vw, 5rem) var(--margen) clamp(2.5rem, 5vw, 4rem); }
+  h1 { font-size: clamp(1.7rem, 8.8vw, 6rem); font-weight: 900; font-stretch: 125%; line-height: 0.95; letter-spacing: -0.02em; color: var(--acento); }
+  header p { max-width: 42ch; font-size: 1.25rem; line-height: 1.5; }
+  header .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; font-size: 1.125rem; }
+
+  article { max-width: 42rem; margin-inline: auto; padding: clamp(3rem, 7vw, 6rem) 1.25rem; }
+  article :global(h2) { margin-top: 3rem; font-size: 1.75rem; font-weight: 750; line-height: 1.15; color: var(--acento); }
+  article :global(h2 + *) { margin-top: 0.75rem; }
+  article :global(p + p), article :global(ul) { margin-top: 1.1rem; }
+  article :global(p:first-child) { font-size: 1.35rem; line-height: 1.5; }
+  article :global(p:has(> img)) { margin-block: 2.5rem; }
+  article :global(ul) { padding-left: 1.2rem; }
+  article :global(li + li) { margin-top: 0.4rem; }
+
+  footer a { display: block; padding: clamp(2.5rem, 6vw, 5rem) var(--margen); text-decoration: none; }
+  footer span { display: block; margin-bottom: 0.5rem; color: #fff; }
+  footer strong { font: 850 clamp(2rem, 5vw, 4.5rem)/1.05 var(--titulo); }
+  footer a:hover strong { text-decoration: underline; text-decoration-thickness: 0.06em; }
+
+  @media (min-width: 60rem) { main > :global(.portada) { margin-inline: var(--margen); } h1 { font-size: min(5.2vw, 4.5rem); } header { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; } }
+</style>

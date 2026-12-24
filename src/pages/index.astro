@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { ruta } from '../ruta';
+import Carrusel from '../components/Carrusel.astro';
+import Externo from '../components/Externo.astro';
+import Particulas from '../components/Particulas.astro';
+import Portada from '../components/Portada.astro';
+
+const proyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+const redes = [
+  { nombre: 'Instagram', detalle: '@kitope__', href: 'https://www.instagram.com/kitope__/' },
+  { nombre: 'X', detalle: '@Kitop_e', href: 'https://x.com/Kitop_e' },
+  { nombre: 'GitHub', detalle: 'El resto de mis proyectos', href: 'https://github.com/Kytope?tab=repositories' },
+];
+---
+<Base
+  titulo="Kitope, proyectos web"
+  descripcion="Un museo 3D, un visualizador de música, un tracker de partidas y un mapa de los barrios de Chile, hechos para el navegador."
+  imagen={proyectos[0].data.portada.src}
+>
+  <header class="inicio">
+    <Particulas />
+    <nav class="barra" aria-label="Principal">
+      <a href={ruta('/')}>Kitope</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="presentacion">
+      <h1>Kitope</h1>
+      <p>Hago cosas que se abren en el navegador: un museo 3D, un visualizador de música, un tracker de partidas y un mapa de los barrios de Chile.</p>
+    </div>
+  </header>
+
+  <main id="proyectos">
+    <div class="pista">
+      {proyectos.map(({ id, data }) => (
+        <section class="proyecto" style={`--fondo:${data.fondo};--acento:${data.acento}`}>
+          <Portada id={id} datos={data} sizes="(min-width: 48rem) 40rem, 100vw" enlace={ruta(`/proyectos/${id}/`)} />
+          <div class="ficha">
+            <h2><a href={ruta(`/proyectos/${id}/`)}>{data.titulo}</a></h2>
+            <p>{data.resumen}</p>
+            <p class="hecho">Hecho con {new Intl.ListFormat('es').format(data.hecho_con)}.</p>
+            <p class="acciones">
+              <Externo class="boton" href={data.demo}>{data.demo_texto}</Externo>
+              <a href={ruta(`/proyectos/${id}/`)} aria-label={`Cómo está hecho ${data.titulo}`}>Cómo está hecho</a>
+            </p>
+          </div>
+        </section>
+      ))}
+    </div>
+    <Carrusel nombres={proyectos.map(({ data }) => data.titulo)} />
+  </main>
+
+  <footer id="contacto">
+    <h2>Escríbeme</h2>
+    <ul>
+      {redes.map(({ nombre, detalle, href }) => (
+        <li><Externo href={href}><strong>{nombre}</strong> <span>{detalle}</span></Externo></li>
+      ))}
+    </ul>
+  </footer>
+</Base>
+
+<style>
+  .inicio { position: relative; display: flex; flex-direction: column; min-height: min(88svh, 56rem); overflow: hidden; }
+  .presentacion { position: relative; margin-top: auto; padding: 4rem var(--margen) clamp(2rem, 5vw, 4rem); pointer-events: none; }
+  h1 { font-size: clamp(2.75rem, 16.5vw, 24rem); font-weight: 900; font-stretch: 150%; line-height: 0.8; letter-spacing: -0.04em; margin-left: -0.04em; }
+  .presentacion p { max-width: 34ch; margin-top: clamp(1.75rem, 4vw, 3.25rem); font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.4; }
+
+  /* La separación deja ver el azul del fondo, que es donde cae la sombra de cada proyecto. */
+  .pista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .proyecto { background: var(--fondo); box-shadow: 0 2px 6px rgb(3 14 56 / 0.4), 0 1.25rem 2rem -0.5rem rgb(3 14 56 / 0.65); }
+  .ficha { padding: 2rem var(--margen) 4rem; }
+  .ficha h2 { font-size: clamp(2rem, 3.4vw, 3.5rem); font-weight: 800; font-stretch: 115%; line-height: 1.02; color: var(--acento); }
+  .ficha h2 a { text-decoration: none; }
+  .ficha h2 a:hover { text-decoration: underline; }
+  .ficha h2 + p { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; max-width: 38ch; }
+  .hecho { margin-top: 1rem; max-width: 40ch; opacity: 0.82; }
+  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+
+  footer { padding: clamp(4rem, 9vw, 8rem) var(--margen); }
+  footer h2 { font-size: min(10vw, max(2.5rem, 7vw), 6rem); font-weight: 900; font-stretch: 140%; line-height: 1; }
+  footer ul { margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; list-style: none; border-bottom: 1px solid; }
+  footer li { border-top: 1px solid; }
+  footer li :global(a) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 2rem; position: relative; padding: 1.25rem 3rem 1.25rem 0; text-decoration: none; }
+  footer li strong { flex: 0 0 min(100%, 16rem); font: 800 clamp(1.5rem, 2.6vw, 2.25rem)/1.1 var(--titulo); }
+  footer li span { font-size: 1.25rem; line-height: 1.4; }
+  footer li :global(svg) { position: absolute; right: 0.25rem; top: 50%; width: 1.25rem; height: 1.25rem; margin: -0.625rem 0 0; }
+  footer li :global(a:hover) { color: var(--amarillo); }
+
+  /* De a dos por fila. Si el total es impar, el último ocupa la fila completa. */
+  @media (min-width: 48rem) {
+    .pista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 2.5vw, 2.5rem); padding-inline: var(--margen); }
+    .proyecto { display: flex; flex-direction: column; }
+    .proyecto > :global(.portada) { aspect-ratio: 16 / 9; }
+    .proyecto > :global(.portada img) { object-position: top; }
+    .ficha { flex: 1; display: flex; flex-direction: column; padding: 2rem clamp(1.5rem, 2.5vw, 2.5rem) 2.5rem; }
+    .ficha h2 { font-size: clamp(1.75rem, 2.9vw, 3.5rem); }
+    .ficha h2 + p { max-width: 46ch; margin-top: 1rem; }
+    .hecho { max-width: 54ch; }
+    .acciones { margin-top: auto; padding-top: 1.75rem; }
+
+    main:not(.carrusel) .proyecto:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: 0; }
+    main:not(.carrusel) .proyecto:last-child:nth-child(odd) .ficha { justify-content: center; }
+    main:not(.carrusel) .proyecto:last-child:nth-child(odd) .acciones { margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) { :global(html) { scroll-behavior: smooth; } }
+</style>

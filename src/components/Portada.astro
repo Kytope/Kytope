@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { ruta } from '../ruta';
+interface Props { id: string; datos: CollectionEntry<'proyectos'>['data']; sizes: string; prioridad?: boolean; enlace?: string }
+const { id, datos, sizes, prioridad = false, enlace } = Astro.props;
+const Marco = enlace ? 'a' : 'div';
+---
+<div class="portada" style={`view-transition-name:portada-${id}`}>
+  {/* El título ya lleva al mismo sitio, así que este enlace no se repite para teclado ni lectores. */}
+  <Marco class="marco" href={enlace} tabindex={enlace && -1} aria-hidden={enlace && 'true'}>
+    <Image src={datos.portada} alt={datos.portada_alt} widths={[480, 800, 1280]} sizes={sizes} loading={prioridad ? 'eager' : 'lazy'} />
+  </Marco>
+  {datos.video && (
+    <>
+      <video data-src={ruta(datos.video)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
+      <button type="button" hidden>Pausar video</button>
+    </>
+  )}
+</div>
+
+<style>
+  .portada { position: relative; overflow: hidden; }
+  .marco { display: block; height: 100%; }
+  .portada :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .portada :global(img), video { transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a.marco:hover :global(img), a.marco:hover ~ video { scale: 1.025; }
+  }
+  button {
+    position: absolute; left: 1rem; bottom: 1rem; padding: 0.4em 0.8em;
+    border: 1px solid #fff; background: #000; color: #fff; font: inherit; font-size: 0.95rem; cursor: pointer;
+  }
+  button:hover { background: #fff; color: #000; }
+</style>
+
+<script>
+  // La imagen queda como respaldo; el video solo se descarga al llegar a él.
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const video of document.querySelectorAll<HTMLVideoElement>('.portada video')) {
+    const boton = video.nextElementSibling as HTMLButtonElement;
+    let detenido = quieto;
+    const rotular = () => { boton.textContent = detenido ? 'Reproducir video' : 'Pausar video'; };
+    const reproducir = () => {
+      if (!video.src) video.src = video.dataset.src!;
+      video.play().then(() => { video.hidden = false; }).catch(() => { detenido = true; rotular(); });
+    };
+    boton.hidden = false;
+    rotular();
+    boton.addEventListener('click', () => {
+      detenido = !detenido;
+      rotular();
+      detenido ? video.pause() : reproducir();
+    });
+    // En el carrusel, el video solo corre cuando su tarjeta está al frente.
+    let visible = false;
+    const actualizar = () => {
+      if (visible && !detenido && !video.closest('[inert]')) reproducir();
+      else video.pause();
+    };
+    document.addEventListener('carrusel', actualizar);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; actualizar(); }, { threshold: 0.25 }).observe(video.parentElement!);
+  }
+</script>

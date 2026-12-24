@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { ruta } from '../ruta';
+---
+<Base titulo="Página no encontrada" descripcion="Esta dirección no existe.">
+  <main style="padding: 20vh var(--margen)">
+    <h1 style="max-width: 12ch; font-size: clamp(2.25rem, 9vw, 6rem); font-weight: 900; font-stretch: 125%; line-height: 0.95; letter-spacing: -0.02em">Esta página no existe</h1>
+    <p style="margin-block: 2rem">Revisa la dirección: las mayúsculas y minúsculas importan.</p>
+    <a class="boton" href={ruta('/')}>Ir al inicio</a>
+  </main>
+</Base>

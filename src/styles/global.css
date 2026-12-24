@@ -1,0 +1,63 @@
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/figtree';
+
+:root {
+  --azul: #1546d2;
+  --blanco: #ffffff;
+  --amarillo: #ffd83d;
+  --titulo: 'Anybody Variable', 'Arial Black', sans-serif;
+  --texto: 'Figtree Variable', system-ui, sans-serif;
+  --margen: clamp(1.25rem, 4vw, 4rem);
+}
+
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+::selection { background: var(--acento, var(--amarillo)); color: #000; }
+body {
+  margin: 0;
+  background: var(--azul);
+  color: var(--blanco);
+  font: 400 1.125rem/1.6 var(--texto);
+}
+h1, h2 { font-family: var(--titulo); text-wrap: balance; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 0.08em; }
+a:hover { text-decoration-thickness: 0.16em; }
+:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 4px; }
+
+.boton {
+  display: inline-block;
+  padding: 0.7em 1.2em;
+  background: var(--acento, var(--amarillo));
+  color: #000;
+  font-weight: 650;
+  text-decoration: none;
+}
+.boton:hover { background: #fff; }
+
+.boton:active { translate: 0 1px; }
+.boton, .barra a { transition: background-color 0.15s, color 0.15s; }
+
+.externo svg { display: inline-block; width: 0.6em; height: 0.6em; margin-left: 0.45em; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+/* Solo para lectores de pantalla. */
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Al entrar a un proyecto, su imagen crece desde el inicio hasta su página. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+}
+
+.barra {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  padding: 1.25rem var(--margen);
+}
+.barra a { padding: 0.4rem 0; }
+.barra a:first-child { margin-right: auto; font-weight: 700; text-decoration: none; }
