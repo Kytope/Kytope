@@ -27,7 +27,13 @@ const { nombres } = Astro.props;
     transform: translate3d(calc(var(--x, 0) * var(--ancho)), 0, calc(var(--z, 0) * var(--ancho))) rotateY(calc(var(--giro, 0) * 1deg));
     -webkit-box-reflect: below 2px linear-gradient(transparent calc(100% - 5rem), rgb(0 0 0 / 0.28));
   }
-  #proyectos.carrusel .proyecto::after { content: ''; position: absolute; inset: 0; background: #061c5c; opacity: var(--velo, 0); pointer-events: none; }
+  /* Reflejo para Firefox, que no tiene box-reflect: una copia de la ficha, dada vuelta (la crea el script). */
+  #proyectos.carrusel .reflejo {
+    position: absolute; inset: calc(100% + 2px) 0 auto; height: 5rem; overflow: hidden; pointer-events: none;
+    background: var(--fondo); mask-image: linear-gradient(rgb(0 0 0 / 0.28), transparent);
+  }
+  #proyectos.carrusel .reflejo .ficha { transform: scaleY(-1); }
+  #proyectos.carrusel .proyecto::after, #proyectos.carrusel .reflejo::after { content: ''; position: absolute; inset: 0; background: #061c5c; opacity: var(--velo, 0); pointer-events: none; }
   #proyectos.carrusel .proyecto:not(.actual) { cursor: pointer; }
 
   #proyectos.carrusel .portada { aspect-ratio: 16 / 9; }
@@ -96,7 +102,7 @@ const { nombres } = Astro.props;
       tarjetas.forEach((tarjeta, i) => {
         tarjeta.classList.toggle('actual', i === actual);
         // Solo la del frente se puede usar; las de los lados se traen con un clic.
-        for (const parte of tarjeta.children) parte.inert = i !== actual;
+        for (const parte of tarjeta.querySelectorAll(':scope > .portada, :scope > .ficha')) parte.inert = i !== actual;
         const portada = tarjeta.querySelector('.portada');
         portada.dataset.transicion ??= portada.style.viewTransitionName;
         portada.style.viewTransitionName = i === actual ? portada.dataset.transicion : 'none';
@@ -185,6 +191,17 @@ const { nombres } = Astro.props;
       const i = tarjetas.indexOf(e.target.closest('.proyecto'));
       if (i >= 0 && i !== vuelta(destino)) irA(i);
     }, true);
+
+    if (!CSS.supports('-webkit-box-reflect', 'below')) {
+      for (const tarjeta of tarjetas) {
+        const reflejo = document.createElement('div');
+        reflejo.className = 'reflejo';
+        reflejo.inert = true;
+        reflejo.setAttribute('aria-hidden', 'true');
+        reflejo.append(tarjeta.querySelector('.ficha').cloneNode(true));
+        tarjeta.append(reflejo);
+      }
+    }
 
     // Al volver desde un proyecto, ese mismo sigue al frente.
     try { destino = vuelta(Number(sessionStorage.getItem('proyecto')) || 0); } catch {}

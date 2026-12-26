@@ -8,10 +8,12 @@ import Particulas from '../components/Particulas.astro';
 import Portada from '../components/Portada.astro';
 
 const proyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+const linkedin = 'https://www.linkedin.com/in/cristopher-r-a7863a142/';
 const redes = [
+  { nombre: 'LinkedIn', detalle: 'Cristopher Rojas', href: linkedin },
+  { nombre: 'GitHub', detalle: 'El resto de mis proyectos', href: 'https://github.com/Kytope?tab=repositories' },
   { nombre: 'Instagram', detalle: '@kitope__', href: 'https://www.instagram.com/kitope__/' },
   { nombre: 'X', detalle: '@Kitop_e', href: 'https://x.com/Kitop_e' },
-  { nombre: 'GitHub', detalle: 'El resto de mis proyectos', href: 'https://github.com/Kytope?tab=repositories' },
 ];
 ---
 <Base
@@ -24,6 +26,7 @@ const redes = [
     <nav class="barra" aria-label="Principal">
       <a href={ruta('/')}>Kitope</a>
       <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="presentacion">
@@ -52,6 +55,19 @@ const redes = [
     <Carrusel nombres={proyectos.map(({ data }) => data.titulo)} />
   </main>
 
+  <section id="sobre-mi" class="sobre">
+    <h2>Sobre mí</h2>
+    <div>
+      <p>Soy Cristopher Rojas, desarrollador full stack en Santiago de Chile. Mi carrera es Ingeniería en Informática, con especialización en ciencia de datos.</p>
+      <p>Me gusta construir proyectos que parten de datos y los muestran de forma clara. También me gustan el machine learning, hacer predicciones y crear videojuegos.</p>
+      <p class="busco">Busco trabajo.</p>
+      <p class="acciones">
+        <Externo class="boton" href={ruta('/cv-cristopher-rojas.pdf')}>Ver mi CV</Externo>
+        <Externo href={linkedin}>LinkedIn</Externo>
+      </p>
+    </div>
+  </section>
+
   <footer id="contacto">
     <h2>Escríbeme</h2>
     <ul>
@@ -79,8 +95,14 @@ const redes = [
   .hecho { margin-top: 1rem; max-width: 40ch; opacity: 0.82; }
   .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
 
+  .sobre { display: grid; gap: 2rem 4rem; padding: clamp(4rem, 9vw, 8rem) var(--margen) 0; }
+  .sobre p { max-width: 46ch; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.5; }
+  .sobre p + p { margin-top: 1.1rem; }
+  .sobre p + .busco { font: 800 clamp(1.5rem, 2.6vw, 2.25rem)/1.1 var(--titulo); color: var(--amarillo); margin-top: 2rem; }
+  .sobre p + .acciones { margin-top: 1.5rem; font-size: 1.125rem; }
+
   footer { padding: clamp(4rem, 9vw, 8rem) var(--margen); }
-  footer h2 { font-size: min(10vw, max(2.5rem, 7vw), 6rem); font-weight: 900; font-stretch: 140%; line-height: 1; }
+  .sobre h2, footer h2 { font-size: min(10vw, max(2.5rem, 7vw), 6rem); font-weight: 900; font-stretch: 140%; line-height: 1; }
   footer ul { margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; list-style: none; border-bottom: 1px solid; }
   footer li { border-top: 1px solid; }
   footer li :global(a) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 2rem; position: relative; padding: 1.25rem 3rem 1.25rem 0; text-decoration: none; }
@@ -91,6 +113,7 @@ const redes = [
 
   /* De a dos por fila. Si el total es impar, el último ocupa la fila completa. */
   @media (min-width: 48rem) {
+    .sobre { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .pista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 2.5vw, 2.5rem); padding-inline: var(--margen); }
     .proyecto { display: flex; flex-direction: column; }
     .proyecto > :global(.portada) { aspect-ratio: 16 / 9; }

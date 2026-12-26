@@ -8,6 +8,7 @@ demo_texto: Entrar al museo
 repo: https://github.com/Kytope/Museo_Dosecat
 portada: ../../assets/proyectos/museo.png
 portada_alt: Salón de ganadores del museo, con dibujos enmarcados e iluminados a ambos lados de una alfombra roja
+video: /video/museo.mp4
 fondo: "#4d0812"
 acento: "#ffd24d"
 ---

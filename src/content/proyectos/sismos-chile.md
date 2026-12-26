@@ -8,6 +8,7 @@ demo_texto: Abrir el visor
 repo: https://github.com/Kytope/sismos_chile
 portada: ../../assets/proyectos/sismos.png
 portada_alt: Relieve de Chile en 3D con miles de sismos coloreados según su profundidad y la placa de Nazca debajo
+video: /video/sismos.mp4
 fondo: "#3a0b3f"
 acento: "#ff8ad8"
 ---

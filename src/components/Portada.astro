@@ -60,6 +60,6 @@ const Marco = enlace ? 'a' : 'div';
       else video.pause();
     };
     document.addEventListener('carrusel', actualizar);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; actualizar(); }, { threshold: 0.25 }).observe(video.parentElement!);
+    new IntersectionObserver(([e]) => { visible = e.intersectionRatio >= 0.55; actualizar(); }, { threshold: 0.6 }).observe(video.parentElement!);
   }
 </script>

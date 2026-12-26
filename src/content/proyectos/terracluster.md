@@ -7,6 +7,7 @@ demo: https://terracluster-8f02b.web.app/
 demo_texto: Abrir Terracluster
 portada: ../../assets/proyectos/terracluster.png
 portada_alt: Portada de Terracluster con el mapa de Chile dibujado con bloques de colores, uno por tipo de barrio
+video: /video/terracluster.mp4
 fondo: "#0b3a2c"
 acento: "#63dbae"
 ---

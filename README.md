@@ -2,7 +2,9 @@
 
 Hago cosas que se abren en el navegador: un museo 3D, un visualizador de música, un tracker de partidas, un mapa de los barrios de Chile y un visor 3D de sus sismos.
 
-**[Ver mi portafolio](https://kytope.github.io/Kytope/)**
+Soy Cristopher Rojas, desarrollador full stack en Santiago de Chile. Mi carrera es Ingeniería en Informática, con especialización en ciencia de datos. Me gustan los proyectos que parten de datos y los muestran de forma clara, el machine learning y los videojuegos. **Busco trabajo.**
+
+**[Ver mi portafolio](https://kytope.github.io/Kytope/)** · [CV](https://kytope.github.io/Kytope/cv-cristopher-rojas.pdf) · [LinkedIn](https://www.linkedin.com/in/cristopher-r-a7863a142/)
 
 <table>
   <tr>
@@ -50,6 +52,6 @@ Hago cosas que se abren en el navegador: un museo 3D, un visualizador de música
   </tr>
 </table>
 
-Escríbeme por [Instagram](https://www.instagram.com/kitope__/) o por [X](https://x.com/Kitop_e).
+Escríbeme por [LinkedIn](https://www.linkedin.com/in/cristopher-r-a7863a142/), [Instagram](https://www.instagram.com/kitope__/) o [X](https://x.com/Kitop_e).
 
 <sub>Este repositorio también contiene el código del portafolio, hecho con Astro. Las instrucciones están en [DESARROLLO.md](DESARROLLO.md).</sub>
