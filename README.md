@@ -1,6 +1,6 @@
 # Hola, soy Kitope
 
-Hago cosas que se abren en el navegador: un museo 3D, un visualizador de música, un tracker de partidas y un mapa de los barrios de Chile.
+Hago cosas que se abren en el navegador: un museo 3D, un visualizador de música, un tracker de partidas, un mapa de los barrios de Chile y un visor 3D de sus sismos.
 
 **[Ver mi portafolio](https://kytope.github.io/Kytope/)**
 
@@ -35,6 +35,17 @@ Hago cosas que se abren en el navegador: un museo 3D, un visualizador de música
       <p>Un mapa que agrupa las 191.578 manzanas censales de Chile en tipos de barrio, a partir de datos abiertos.</p>
       <p>Python, scikit-learn, FastAPI, Next.js, MapLibre y Firebase</p>
       <p><a href="https://terracluster-8f02b.web.app/">Abrir Terracluster</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kytope.github.io/sismos_chile/"><img src="src/assets/proyectos/sismos.png" alt="Relieve de Chile en 3D con miles de sismos coloreados según su profundidad"></a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Sismos de Chile</h3>
+      <p>Un visor 3D con más de 22.000 sismos desde el año 2000. Al tocar uno, se ven avanzar sus ondas.</p>
+      <p>Rust, macroquad, WebAssembly y GitHub Actions</p>
+      <p><a href="https://kytope.github.io/sismos_chile/">Abrir el visor</a> · <a href="https://github.com/Kytope/sismos_chile">Código</a></p>
     </td>
   </tr>
 </table>
