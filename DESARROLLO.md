@@ -20,6 +20,12 @@ La versión en puntos de la portada, que se ve a los lados del carrusel, se crea
 
 `video` también es opcional. Va en `public/video/`, sin sonido, y se escribe como `/video/nombre.mp4`. Conviene que dure menos de 10 segundos y pese menos de 2 MB.
 
+## Agregar una tecnología
+
+Guarda su icono en `src/assets/iconos/`, de un solo color, y súmala a la lista de `src/components/Tecnologias.astro`. El mosaico calza justo con 12; con otra cantidad queda un espacio en la última fila.
+
+Los iconos vienen de [Simple Icons](https://simpleicons.org) y [Devicon](https://devicon.dev). Las marcas son de sus dueños.
+
 ## Cambiar el CV
 
 Reemplaza `public/cv-cristopher-rojas.pdf` y conserva el nombre.
@@ -32,7 +38,7 @@ En el repositorio `Kytope/Kytope`, abre **Settings → Pages** y elige **GitHub 
 
 La paleta está al inicio de `src/styles/global.css`. Los tonos de la trama de puntos están en `src/components/Trama.astro` (portada) y en `src/pages/puntos/[id].webp.ts` (carrusel).
 
-La fuente coreana solo incluye las sílabas de 키토페, 소개 ("presentación") y 연락 ("contacto"). Para escribir otras hay que generar de nuevo `src/assets/fuentes/black-han-sans-subset.woff2` desde Black Han Sans.
+La fuente coreana solo incluye las sílabas de 키토페, 기술 ("tecnología"), 소개 ("presentación") y 연락 ("contacto"). Para escribir otras hay que generar de nuevo `src/assets/fuentes/black-han-sans-subset.woff2` desde Black Han Sans.
 
 ## Capturas
 

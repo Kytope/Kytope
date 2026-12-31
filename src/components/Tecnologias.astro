@@ -1,0 +1,65 @@
+---
+// Las tecnologías, en un mosaico inspirado en el jogakbo: el paño coreano hecho de retazos de colores planos.
+// 기술 significa "tecnología".
+// Para agregar una: guarda su icono en src/assets/iconos/ (de un solo color) y súmala a la lista.
+const iconos = import.meta.glob<string>('/src/assets/iconos/*.svg', { eager: true, query: '?raw', import: 'default' });
+
+// El orden de los tonos evita que dos vecinos se repitan, tanto de a seis como de a tres por fila.
+const tecnologias = [
+  { icono: 'python', nombre: 'Python', tono: 'turquesa' },
+  { icono: 'typescript', nombre: 'TypeScript', tono: 'niebla' },
+  { icono: 'rust', nombre: 'Rust', tono: 'noche' },
+  { icono: 'cpp', nombre: 'C++', tono: 'lavanda' },
+  { icono: 'csharp', nombre: 'C#', tono: 'turquesa' },
+  { icono: 'godot', nombre: 'GDScript', tono: 'niebla' },
+  { icono: 'scikit-learn', nombre: 'scikit-learn', tono: 'noche' },
+  { icono: 'firebase', nombre: 'Firebase', tono: 'lavanda' },
+  { icono: 'google-cloud', nombre: 'Google Cloud', tono: 'turquesa' },
+  { icono: 'aws', nombre: 'AWS', tono: 'violeta' },
+  { icono: 'azure', nombre: 'Azure', tono: 'niebla' },
+  { icono: 'oracle', nombre: 'Oracle Cloud', tono: 'noche' },
+];
+---
+<section id="tecnologias" class="tecnologias">
+  <h2><span lang="ko" aria-hidden="true">기술</span> <span class="titulo">Tecnologías</span></h2>
+  <ul>
+    {tecnologias.map(({ icono, nombre, tono }) => (
+      <li class={tono}>
+        <span class={`icono ${icono}`} aria-hidden="true" set:html={iconos[`/src/assets/iconos/${icono}.svg`]} />
+        <span>{nombre}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .tecnologias { display: grid; margin-top: clamp(3.5rem, 6vw, 5.5rem); }
+  h2 {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem var(--margen);
+    background: radial-gradient(circle, #7a4bf0 28%, transparent 31%) 0 0 / 14px 14px, var(--violeta);
+  }
+  h2 [lang='ko'] { font-size: 3.5rem; line-height: 1; white-space: nowrap; }
+  .titulo { padding: 0.35em 0.5em; background: var(--midnight); font-size: clamp(1.25rem, 1.75vw, 1.75rem); font-weight: 800; font-stretch: 120%; line-height: 1; }
+
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; }
+  li { display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; min-height: 6.5rem; padding: 0.9rem 0.85rem 0.75rem; font-size: 0.95rem; font-weight: 650; line-height: 1.2; }
+  .icono { display: block; height: 2.5rem; }
+  .icono :global(svg) { display: block; height: 100%; max-width: 100%; }
+  .oracle :global(svg) { width: min(100%, 5.75rem); }
+
+  .turquesa { background: var(--turquesa); color: var(--midnight); }
+  .niebla { background: var(--niebla); color: var(--midnight); }
+  .lavanda { background: var(--lavanda); color: var(--midnight); }
+  .violeta { background: var(--violeta); color: var(--niebla); }
+  .noche { background: #34176f; color: var(--niebla); }
+
+  @media (min-width: 40rem) { ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) {
+    .tecnologias { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); }
+    h2 { flex-direction: column; align-items: flex-start; justify-content: center; padding: 1.25rem 1rem 1.25rem var(--margen); }
+    h2 [lang='ko'] { font-size: clamp(6rem, 8.5vw, 9rem); line-height: 0.95; }
+    li { min-height: clamp(7.5rem, 9.5vw, 10rem); padding: 1.1rem 1.1rem 0.95rem; font-size: 1rem; }
+    .icono { height: clamp(2.75rem, 3.6vw, 3.75rem); }
+    .oracle :global(svg) { width: min(100%, 7rem); }
+  }
+</style>

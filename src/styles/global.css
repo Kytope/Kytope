@@ -1,7 +1,7 @@
 @import '@fontsource-variable/anybody/standard.css';
 @import '@fontsource-variable/figtree';
 
-/* Solo trae las sílabas que usa el sitio: 키토페, 소개 y 연락. Licencia SIL Open Font License 1.1. */
+/* Solo trae las sílabas que usa el sitio: 키토페, 기술, 소개 y 연락. Licencia SIL Open Font License 1.1. */
 @font-face {
   font-family: 'Black Han Sans';
   src: url('../assets/fuentes/black-han-sans-subset.woff2') format('woff2');
@@ -76,5 +76,5 @@ a:hover { text-decoration-thickness: 0.16em; }
 .barra a { padding: 0.5rem 0; white-space: nowrap; text-decoration: none; border-bottom: 3px solid transparent; }
 .barra a:hover { border-color: var(--acento, var(--lavanda)); }
 .barra a[aria-current] { border-color: var(--rosa); }
-@media (max-width: 30rem) { .barra { font-size: 1rem; } }
+@media (max-width: 34rem) { .barra { font-size: clamp(0.8rem, 3.7vw, 1rem); column-gap: 2vw; } }
 .barra a:first-child { margin-right: auto; font-weight: 700; }

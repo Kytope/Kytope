@@ -6,6 +6,7 @@ import Carrusel from '../components/Carrusel.astro';
 import Externo from '../components/Externo.astro';
 import Borde from '../components/Borde.astro';
 import Portada from '../components/Portada.astro';
+import Tecnologias from '../components/Tecnologias.astro';
 import Trama from '../components/Trama.astro';
 
 const proyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
@@ -25,6 +26,7 @@ const redes = [
   <nav class="barra" aria-label="Principal">
     <a href={ruta('/')}>Kitope</a>
     <a href="#proyectos">Proyectos</a>
+    <a href="#tecnologias">Tecnologías</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -55,6 +57,8 @@ const redes = [
     </div>
     <Carrusel nombres={proyectos.map(({ data }) => data.titulo)} />
   </main>
+
+  <Tecnologias />
 
   <section id="sobre-mi" class="sobre">
     <h2>Sobre mí <span lang="ko" aria-hidden="true">소개</span></h2>
@@ -94,7 +98,7 @@ const redes = [
 </script>
 
 <style>
-  .inicio { display: flex; flex-direction: column; min-height: min(calc(94svh - 4rem), 60rem); }
+  .inicio { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(calc(94svh - 4rem), 60rem); }
   .presentacion { display: grid; gap: 1.25rem 3rem; align-items: end; padding: 1rem var(--margen) clamp(2rem, 4vw, 3.5rem); }
   h1 { font-size: clamp(2.75rem, 16.2vw, 6.5rem); font-weight: 900; font-stretch: 150%; line-height: 0.8; letter-spacing: -0.04em; margin-left: -0.04em; }
   .presentacion p { max-width: 40ch; font-size: clamp(1.125rem, 1.5vw, 1.5rem); line-height: 1.4; }
