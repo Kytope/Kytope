@@ -85,16 +85,23 @@ const redes = [
 </Base>
 
 <script>
-  // Marca en el menú la sección que se está viendo.
-  const enlaces = document.querySelectorAll<HTMLAnchorElement>('.barra a[href^="#"]');
-  const vista = new IntersectionObserver((entradas) => {
-    for (const { target, isIntersecting } of entradas) {
-      const enlace = [...enlaces].find((a) => a.hash === `#${target.id}`);
-      if (isIntersecting) enlace?.setAttribute('aria-current', 'true');
-      else enlace?.removeAttribute('aria-current');
-    }
-  }, { rootMargin: '-50% 0px -50% 0px' });
-  for (const { hash } of enlaces) vista.observe(document.querySelector(hash)!);
+  // Marca en el menú la sección que se está viendo: la última que ya llegó arriba, bajo el menú.
+  const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.barra a[href^="#"]')];
+  const secciones = enlaces.map(({ hash }) => document.querySelector(hash)!);
+  let pendiente = 0;
+  const marcar = () => {
+    pendiente = 0;
+    const alFinal = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const actual = alFinal ? secciones.length - 1 : secciones.findLastIndex((s) => s.getBoundingClientRect().top <= 200);
+    enlaces.forEach((enlace, i) => {
+      if (i === actual) enlace.setAttribute('aria-current', 'true');
+      else enlace.removeAttribute('aria-current');
+    });
+  };
+  const pedir = () => { pendiente ||= requestAnimationFrame(marcar); };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+  marcar();
 </script>
 
 <style>

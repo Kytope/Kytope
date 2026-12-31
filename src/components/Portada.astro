@@ -47,7 +47,12 @@ const Marco = enlace ? 'a' : 'div';
     const rotular = () => { boton.textContent = detenido ? 'Reproducir video' : 'Pausar video'; };
     const reproducir = () => {
       if (!video.src) video.src = video.dataset.src!;
-      video.play().then(() => { video.hidden = false; }).catch(() => { detenido = true; rotular(); });
+      // Si se pasa de largo antes de que parta, el navegador avisa con AbortError: no es que esté bloqueado.
+      video.play().then(() => { video.hidden = false; }).catch((error) => {
+        if (error.name === 'AbortError') return;
+        detenido = true;
+        rotular();
+      });
     };
     boton.hidden = false;
     rotular();
