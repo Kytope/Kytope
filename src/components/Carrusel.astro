@@ -33,8 +33,11 @@ const { nombres } = Astro.props;
     background: var(--fondo); mask-image: linear-gradient(rgb(0 0 0 / 0.28), transparent);
   }
   #proyectos.carrusel .reflejo .ficha { transform: scaleY(-1); }
-  #proyectos.carrusel .proyecto::after, #proyectos.carrusel .reflejo::after { content: ''; position: absolute; inset: 0; background: #061c5c; opacity: var(--velo, 0); pointer-events: none; }
+  #proyectos.carrusel .proyecto::after, #proyectos.carrusel .reflejo::after { content: ''; position: absolute; inset: 0; background: var(--midnight); opacity: var(--velo, 0); pointer-events: none; }
   #proyectos.carrusel .proyecto:not(.actual) { cursor: pointer; }
+  /* A los lados llevan los colores de la página; al llegar al frente toman los del proyecto. */
+  #proyectos.carrusel .proyecto { transition: background-color 0.35s; }
+  #proyectos.carrusel .proyecto:not(.actual) { --fondo: #34176f !important; --acento: #b9a5ff !important; }
 
   #proyectos.carrusel .portada { aspect-ratio: 16 / 9; }
   #proyectos.carrusel .portada img { object-position: top; }
@@ -45,14 +48,14 @@ const { nombres } = Astro.props;
 
   .mandos { display: flex; justify-content: center; align-items: center; gap: 0.5rem 1.5rem; padding-inline: var(--margen); }
   .mandos button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-  .mandos .flecha { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; background: var(--blanco); color: var(--azul); transition: background-color 0.15s; }
-  .mandos .flecha:hover { background: var(--amarillo); }
+  .mandos .flecha { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; background: var(--niebla); color: var(--midnight); transition: background-color 0.15s; }
+  .mandos .flecha:hover { background: var(--turquesa); }
   .mandos .flecha:active { translate: 0 1px; }
   .mandos svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
   .nombres { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.5rem; }
   .nombres button { padding: 0.45rem 0.6rem; text-underline-offset: 0.35em; }
   .nombres button:hover { text-decoration: underline; }
-  .nombres button[aria-current] { color: var(--amarillo); font-weight: 700; text-decoration: underline; text-decoration-thickness: 0.14em; }
+  .nombres button[aria-current] { font-weight: 700; text-decoration: underline 0.14em var(--rosa); }
 
   @media (max-width: 47.99rem) {
     #proyectos.carrusel .pista { padding-bottom: 3.75rem; }
@@ -90,7 +93,8 @@ const { nombres } = Astro.props;
         s.setProperty('--x', lado * (cerca * 0.8 + Math.max(lejos - 1, 0) * 0.4));
         s.setProperty('--z', -cerca * 0.4);
         s.setProperty('--giro', -lado * cerca * 52);
-        s.setProperty('--velo', cerca * 0.45);
+        s.setProperty('--velo', cerca * 0.3);
+        s.setProperty('--puntos', cerca);
         s.zIndex = Math.round(100 - lejos * 10);
         s.opacity = Math.max(0, Math.min(1, (total / 2 - lejos) * 2));
         s.visibility = s.opacity === '0' ? 'hidden' : '';

@@ -12,7 +12,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    <meta name="theme-color" content={fondo ?? '#1546d2'} />
+    <meta name="theme-color" content={fondo ?? '#1b0b3b'} />
     <link rel="canonical" href={url} />
     <link rel="icon" type="image/svg+xml" href={ruta('/favicon.svg')} />
     <meta property="og:type" content="website" />
@@ -22,7 +22,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     {imagen && <meta property="og:image" content={new URL(imagen, Astro.site)} />}
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body style={fondo && `background:${fondo};--acento:${acento}`}>
+  <body style={fondo && `--pagina:${fondo};--acento:${acento}`}>
     <slot />
   </body>
 </html>

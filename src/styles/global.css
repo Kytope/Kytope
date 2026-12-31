@@ -1,10 +1,20 @@
 @import '@fontsource-variable/anybody/standard.css';
 @import '@fontsource-variable/figtree';
 
+/* Solo trae las sílabas que usa el sitio: 키토페, 소개 y 연락. Licencia SIL Open Font License 1.1. */
+@font-face {
+  font-family: 'Black Han Sans';
+  src: url('../assets/fuentes/black-han-sans-subset.woff2') format('woff2');
+  font-display: swap;
+}
+
 :root {
-  --azul: #1546d2;
-  --blanco: #ffffff;
-  --amarillo: #ffd83d;
+  --midnight: #1b0b3b;
+  --niebla: #edeaf7;
+  --violeta: #5a1fe0;
+  --lavanda: #b9a5ff;
+  --turquesa: #3fe0c5;
+  --rosa: #ff5fa8;
   --titulo: 'Anybody Variable', 'Arial Black', sans-serif;
   --texto: 'Figtree Variable', system-ui, sans-serif;
   --margen: clamp(1.25rem, 4vw, 4rem);
@@ -12,30 +22,32 @@
 
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
-::selection { background: var(--acento, var(--amarillo)); color: #000; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; scroll-padding-top: 4.5rem; }
+::selection { background: var(--acento, var(--turquesa)); color: var(--midnight); }
 body {
   margin: 0;
-  background: var(--azul);
-  color: var(--blanco);
+  background: var(--pagina, var(--midnight));
+  color: var(--niebla);
+  overflow-x: clip;
   font: 400 1.125rem/1.6 var(--texto);
 }
+[lang='ko'] { font-family: 'Black Han Sans', sans-serif; font-weight: 400; letter-spacing: 0; }
 h1, h2 { font-family: var(--titulo); text-wrap: balance; margin: 0; }
 p { margin: 0; text-wrap: pretty; }
 img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 0.08em; }
 a:hover { text-decoration-thickness: 0.16em; }
-:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--turquesa); outline-offset: 4px; }
 
 .boton {
   display: inline-block;
   padding: 0.7em 1.2em;
-  background: var(--acento, var(--amarillo));
-  color: #000;
+  background: var(--acento, var(--turquesa));
+  color: var(--midnight);
   font-weight: 650;
   text-decoration: none;
 }
-.boton:hover { background: #fff; }
+.boton:hover { background: var(--niebla); }
 
 .boton:active { translate: 0 1px; }
 .boton, .barra a { transition: background-color 0.15s, color 0.15s; }
@@ -52,13 +64,17 @@ a:hover { text-decoration-thickness: 0.16em; }
 }
 
 .barra {
-  position: relative;
-  z-index: 1;
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem clamp(0.75rem, 3.5vw, 1.75rem);
-  padding: 1.25rem var(--margen);
+  padding: 0.6rem var(--margen);
+  background: var(--pagina, var(--midnight));
 }
-.barra a { padding: 0.4rem 0; white-space: nowrap; }
+.barra a { padding: 0.5rem 0; white-space: nowrap; text-decoration: none; border-bottom: 3px solid transparent; }
+.barra a:hover { border-color: var(--acento, var(--lavanda)); }
+.barra a[aria-current] { border-color: var(--rosa); }
 @media (max-width: 30rem) { .barra { font-size: 1rem; } }
-.barra a:first-child { margin-right: auto; font-weight: 700; text-decoration: none; }
+.barra a:first-child { margin-right: auto; font-weight: 700; }

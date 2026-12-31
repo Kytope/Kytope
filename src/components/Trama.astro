@@ -1,0 +1,137 @@
+---
+// 키토페 (Kitope en coreano) hecho con una trama de puntos.
+// La luz sigue al cursor y los puntos se apartan de él, como en el sketch de partículas de 2024.
+---
+<div class="trama"><canvas id="trama" role="img" aria-label="키토페, Kitope escrito en coreano"></canvas></div>
+
+<style>
+  .trama { position: relative; flex: 1; min-height: 17rem; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('#trama')!;
+  const zona = canvas.closest<HTMLElement>('.inicio')!;
+  const ctx = canvas.getContext('2d')!;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const LETRAS = [...'키토페'];
+  const EMPUJE = 110;
+
+  // De lejos a cerca de la luz, como el reflejo de la pintura midnight purple.
+  const PALETA = [[90, 31, 224], [112, 84, 255], [86, 140, 255], [63, 224, 197]];
+  const TONOS = Array.from({ length: 24 }, (_, i) => {
+    const t = (i / 23) * 2.999;
+    const k = Math.floor(t);
+    return `rgb(${PALETA[k].map((v, j) => Math.round(v + (PALETA[k + 1][j] - v) * (t - k))).join()})`;
+  });
+
+  let ancho = 0, alto = 0, paso = 12, id = 0, antes = 0, visible = true;
+  let puntos: { x: number; y: number; tinta: number }[] = [];
+  let luz = { x: 0.7, y: 0.4 };
+  let cursor: { x: number; y: number } | null = null;
+
+  function preparar() {
+    const escala = Math.min(devicePixelRatio, 2);
+    ancho = canvas.clientWidth;
+    alto = canvas.clientHeight;
+    if (!ancho || !alto) return;
+    canvas.width = ancho * escala;
+    canvas.height = alto * escala;
+    ctx.setTransform(escala, 0, 0, escala, 0, 0);
+    paso = ancho < 700 ? 8 : Math.max(10, ancho / 130);
+
+    // Las letras se dibujan aparte y de ahí se lee cuánta tinta lleva cada punto.
+    const w = Math.floor(ancho), h = Math.floor(alto);
+    const hoja = document.createElement('canvas');
+    hoja.width = w;
+    hoja.height = h;
+    const h2d = hoja.getContext('2d', { willReadFrequently: true })!;
+    h2d.font = '200px "Black Han Sans"';
+    h2d.textBaseline = 'alphabetic';
+    const vertical = h > w * 1.05;
+    const n = LETRAS.length;
+    LETRAS.forEach((letra, i) => {
+      const m = h2d.measureText(letra);
+      const mw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+      const mh = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+      const celda = vertical ? { x: w * 0.88, y: (h / n) * 0.9 } : { x: (w / n) * 0.9, y: h * 0.9 };
+      // Cada sílaba se estira hasta llenar su espacio, sin deformarse demasiado.
+      let sx = celda.x / mw, sy = celda.y / mh;
+      sx = Math.min(sx, sy * 1.7);
+      sy = Math.min(sy, sx * 1.6);
+      h2d.save();
+      h2d.translate(vertical ? w / 2 : (w * (i + 0.5)) / n, vertical ? (h * (i + 0.5)) / n : h / 2);
+      h2d.scale(sx, sy);
+      h2d.fillText(letra, (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+      h2d.restore();
+    });
+    const datos = h2d.getImageData(0, 0, w, h).data;
+    const tinta = (x: number, y: number) => {
+      const a = Math.floor(x), b = Math.floor(y);
+      return a < 0 || b < 0 || a >= w || b >= h ? 0 : datos[(b * w + a) * 4 + 3] / 255;
+    };
+    const r = paso * 0.3;
+    puntos = [];
+    for (let f = 0; f * paso * 0.87 < alto + paso; f++) {
+      for (let c = 0; c * paso < ancho + paso; c++) {
+        const x = c * paso + ((f % 2) * paso) / 2, y = f * paso * 0.87;
+        puntos.push({ x, y, tinta: (tinta(x, y) * 2 + tinta(x - r, y) + tinta(x + r, y) + tinta(x, y - r) + tinta(x, y + r)) / 6 });
+      }
+    }
+    dibujar();
+  }
+
+  function dibujar() {
+    ctx.clearRect(0, 0, ancho, alto);
+    const lx = luz.x * ancho, ly = luz.y * alto;
+    const alcance = Math.max(ancho, alto) * 0.62;
+    const grupos: number[][] = TONOS.map(() => []);
+    for (const { x, y, tinta } of puntos) {
+      const dx = x - lx, dy = y - ly;
+      const d = Math.hypot(dx, dy);
+      const brillo = Math.max(0, 1 - d / alcance);
+      const radio = paso * (tinta * (0.36 + 0.24 * brillo) + (1 - tinta) * (0.05 + 0.13 * brillo * brillo));
+      if (radio < 0.5) continue;
+      const empuje = cursor && !quieto.matches && d > 0 && d < EMPUJE ? (Math.sin((d / EMPUJE) * Math.PI) * paso * 1.1) / d : 0;
+      const tono = Math.min(23, Math.floor((tinta * 0.85 + 0.15) * brillo ** 0.9 * 25));
+      grupos[tono].push(x + dx * empuje, y + dy * empuje, radio);
+    }
+    grupos.forEach((grupo, i) => {
+      ctx.fillStyle = TONOS[i];
+      ctx.beginPath();
+      for (let k = 0; k < grupo.length; k += 3) {
+        ctx.moveTo(grupo[k] + grupo[k + 2], grupo[k + 1]);
+        ctx.arc(grupo[k], grupo[k + 1], grupo[k + 2], 0, Math.PI * 2);
+      }
+      ctx.fill();
+    });
+  }
+
+  function animar(t: number) {
+    id = requestAnimationFrame(animar);
+    if (t - antes < 30) return;
+    antes = t;
+    // Sin cursor, la luz pasea sola.
+    const meta = cursor ?? { x: 0.5 + 0.38 * Math.cos(t / 3200), y: 0.5 + 0.35 * Math.sin(t / 2300) };
+    luz.x += (meta.x - luz.x) * 0.12;
+    luz.y += (meta.y - luz.y) * 0.12;
+    dibujar();
+  }
+  function actualizar() {
+    cancelAnimationFrame(id);
+    if (visible && !quieto.matches) id = requestAnimationFrame(animar);
+  }
+
+  zona.addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    cursor = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+    if (quieto.matches) { luz = { ...cursor }; dibujar(); }
+  });
+  zona.addEventListener('pointerleave', () => { cursor = null; });
+  quieto.addEventListener('change', actualizar);
+
+  document.fonts.load('200px "Black Han Sans"', '키토페').catch(() => {}).then(() => {
+    new ResizeObserver(preparar).observe(canvas);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; actualizar(); }).observe(canvas);
+  });
+</script>

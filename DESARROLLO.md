@@ -16,6 +16,8 @@ npm run build    # genera dist/
 
 `fondo` y `acento` son los colores del proyecto y `orden` es su posición en el inicio. `repo` es opcional: si el código es privado, no lo pongas. Si falta otro dato, el build falla e indica cuál.
 
+La versión en puntos de la portada, que se ve a los lados del carrusel, se crea sola al compilar.
+
 `video` también es opcional. Va en `public/video/`, sin sonido, y se escribe como `/video/nombre.mp4`. Conviene que dure menos de 10 segundos y pese menos de 2 MB.
 
 ## Cambiar el CV
@@ -25,6 +27,12 @@ Reemplaza `public/cv-cristopher-rojas.pdf` y conserva el nombre.
 ## Publicar
 
 En el repositorio `Kytope/Kytope`, abre **Settings → Pages** y elige **GitHub Actions** en *Source*. Cada push a `main` publica el sitio en https://kytope.github.io/Kytope/.
+
+## Colores y letras
+
+La paleta está al inicio de `src/styles/global.css`. Los tonos de la trama de puntos están en `src/components/Trama.astro` (portada) y en `src/pages/puntos/[id].webp.ts` (carrusel).
+
+La fuente coreana solo incluye las sílabas de 키토페, 소개 ("presentación") y 연락 ("contacto"). Para escribir otras hay que generar de nuevo `src/assets/fuentes/black-han-sans-subset.woff2` desde Black Han Sans.
 
 ## Capturas
 

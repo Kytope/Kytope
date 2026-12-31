@@ -2,8 +2,8 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { ruta } from '../ruta';
-interface Props { id: string; datos: CollectionEntry<'proyectos'>['data']; sizes: string; prioridad?: boolean; enlace?: string }
-const { id, datos, sizes, prioridad = false, enlace } = Astro.props;
+interface Props { id: string; datos: CollectionEntry<'proyectos'>['data']; sizes: string; prioridad?: boolean; enlace?: string; puntos?: string }
+const { id, datos, sizes, prioridad = false, enlace, puntos } = Astro.props;
 const Marco = enlace ? 'a' : 'div';
 ---
 <div class="portada" style={`view-transition-name:portada-${id}`}>
@@ -17,6 +17,8 @@ const Marco = enlace ? 'a' : 'div';
       <button type="button" hidden>Pausar video</button>
     </>
   )}
+  {/* La misma imagen en puntos: el carrusel la muestra mientras la tarjeta está a un lado. */}
+  {puntos && <img class="puntos" src={puntos} alt="" loading="lazy" decoding="async" />}
 </div>
 
 <style>
@@ -24,15 +26,16 @@ const Marco = enlace ? 'a' : 'div';
   .marco { display: block; height: 100%; }
   .portada :global(img) { width: 100%; height: 100%; object-fit: cover; }
   video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .portada > .puntos { position: absolute; inset: 0; opacity: var(--puntos, 0); pointer-events: none; }
   .portada :global(img), video { transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     a.marco:hover :global(img), a.marco:hover ~ video { scale: 1.025; }
   }
   button {
     position: absolute; left: 1rem; bottom: 1rem; padding: 0.4em 0.8em;
-    border: 1px solid #fff; background: #000; color: #fff; font: inherit; font-size: 0.95rem; cursor: pointer;
+    border: 1px solid var(--niebla); background: var(--midnight); color: var(--niebla); font: inherit; font-size: 0.95rem; cursor: pointer;
   }
-  button:hover { background: #fff; color: #000; }
+  button:hover { background: var(--niebla); color: var(--midnight); }
 </style>
 
 <script>

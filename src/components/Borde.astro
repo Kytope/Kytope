@@ -1,0 +1,25 @@
+---
+// Paso de una sección a otra: los puntos crecen hasta llenar el color de la que sigue.
+interface Props { color: string }
+const { color } = Astro.props;
+const PASO = 22;
+const FILAS = 22;
+const ALTO = FILAS * PASO * 0.5;
+const puntos = Array.from({ length: FILAS + 1 }, (_, f) => {
+  const r = +(((f / FILAS) ** 1.25) * PASO * 0.56).toFixed(2);
+  const y = f * PASO * 0.5;
+  // Los que caen en el borde del patrón se dibujan a ambos lados para que calce al repetirse.
+  return (f % 2 ? [PASO / 2] : [0, PASO]).map((x) => ({ x, y, r }));
+}).flat().filter(({ r }) => r > 0.4);
+const id = `borde-${color.replace(/\W/g, '')}`;
+---
+<svg class="borde" width="100%" height={ALTO} aria-hidden="true">
+  <pattern id={id} width={PASO} height={ALTO} patternUnits="userSpaceOnUse">
+    {puntos.map(({ x, y, r }) => <circle cx={x} cy={y} r={r} fill={color} />)}
+  </pattern>
+  <rect width="100%" height="100%" fill={`url(#${id})`} />
+</svg>
+
+<style>
+  .borde { display: block; margin-bottom: -1px; }
+</style>

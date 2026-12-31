@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { ruta } from '../../ruta';
+import Borde from '../../components/Borde.astro';
 import Externo from '../../components/Externo.astro';
 import Portada from '../../components/Portada.astro';
 
@@ -25,7 +26,7 @@ const { Content } = await render(proyecto);
 >
   <nav class="barra" aria-label="Principal">
     <a href={ruta('/')}>Kitope</a>
-    <a href={ruta('/#proyectos')}>Proyectos</a>
+    <a href={ruta('/#proyectos')} aria-current="true">Proyectos</a>
     <a href={ruta('/#sobre-mi')}>Sobre mí</a>
     <a href={ruta('/#contacto')}>Contacto</a>
   </nav>
@@ -47,6 +48,7 @@ const { Content } = await render(proyecto);
       <p>{new Intl.ListFormat('es').format(data.hecho_con)}.</p>
     </article>
   </main>
+  <Borde color={siguiente.data.fondo} />
   <footer>
     <a href={ruta(`/proyectos/${siguiente.id}/`)} style={`background:${siguiente.data.fondo};color:${siguiente.data.acento}`}>
       <span>Siguiente proyecto</span>
@@ -73,7 +75,7 @@ const { Content } = await render(proyecto);
   article :global(li + li) { margin-top: 0.4rem; }
 
   footer a { display: block; padding: clamp(2.5rem, 6vw, 5rem) var(--margen); text-decoration: none; }
-  footer span { display: block; margin-bottom: 0.5rem; color: #fff; }
+  footer span { display: block; margin-bottom: 0.5rem; color: var(--niebla); }
   footer strong { font: 850 clamp(2rem, 5vw, 4.5rem)/1.05 var(--titulo); }
   footer a:hover strong { text-decoration: underline; text-decoration-thickness: 0.06em; }
 
